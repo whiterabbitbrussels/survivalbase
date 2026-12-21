@@ -85,7 +85,7 @@ const RAW: RawCategory[] = [
     ['CHANGE MOORE Secondary-Combustion Wood Stove', 190.9, 'Burns everything twice. Smokes half as much.', 'Secondary combustion · Folding · Stainless', AE + 'S77510e50b9fb47b8ac0cd21d2c4725b3e.jpg_640x640.jpg'],
     ['Waterproof Magnesium Ferro Rod', 5.9, 'Thousands of strikes. Zero matches.', 'Magnesium · Ferrocerium · Waterproof', AE + 'Sff683453d25a47fb9ca2d591c1aa40d33.jpg_640x640.jpg'],
     ['Emergency Mylar Thermal Blankets 130×210 cm', 13.9, 'Sends 90% of your heat straight back at you.', '130×210 cm · Mylar · Multipack', AE + 'Sed8a01ef87e3421aa61e4ef27fd9f85cY.png_640x640.jpg'],
-    ['Rechargeable Flexible Electric Lighter', 24.9, 'No gas, no flint. Charges over USB.', 'USB rechargeable · Flexible neck · InnovaGoods'],
+    ['Rechargeable Flexible Electric Lighter', 24.9, 'No gas, no flint. Charges over USB.', 'USB rechargeable · Flexible neck · InnovaGoods', 'https://cdn.shopify.com/s/files/1/0594/6939/8152/files/hf_20261221_160350_85d3b90e-cc74-4dd6-baf5-b6a3d2dc5d67.b5f196312c7e2c3be7c56128bd607c601e08008bf09c49e7cabe363e199cc19b.png?v=1797869068'],
     ['Thermoelectric Stove-Top Fan', 70.9, "Runs on the stove's own heat. No plug, no battery, no idea how. (Physics.)", 'Heat-powered · 6 blades · Stove-top', AE + 'S1db3b4c49c5541be94d0bd80378f007ck.jpg_640x640.jpg'],
     ['Brass Fire Piston', 46.9, 'Fire from a push of air. Like a diesel engine, in your pocket.', 'Brass · Air compression · Tinder chamber', AE + 'S0d0c34acfa514a7192b0ac0dfba8be1br.jpg_640x640.jpg']]],
   ['nav', 'Navigation', 'Surface', 100, 0, 'GPS is someone else\'s satellite. A map and a compass are yours.', [
@@ -103,7 +103,7 @@ const RAW: RawCategory[] = [
     ['Cast-Iron Hand Grain Mill', 107.9, 'Wheat in, flour out. The bakery runs on elbow grease.', 'Cast iron · Clamp-on · Hand crank', AE + 'S2fbf40aabfd643c1ab6f09966848e37aQ.jpg_640x640.jpg'],
     ['12 V Compressor Fridge 21–55 L', 234.9, 'Keeps food cold on a battery or a solar panel.', '12 V · Compressor · App control', AE + 'A55810aa5c86e4ceabf07f5d5b42045d7L.jpg_640x640.jpg']]],
   ['medic', 'First Aid', 'Bunker', 685, 1, 'The nearest emergency room is now you.', [
-    ['Kerbl First Aid Kit', 24.9, 'Wall-mounted, CE marked, where you can reach it.', 'CE marked · Stocked · Kerbl', BB + '6166705/Fist%20Aid%20kit%20Kerbl.jpg'],
+    ['Kerbl First Aid Kit', 24.9, 'Wall-mounted, CE marked, where you can reach it.', 'CE marked · Stocked · Kerbl', 'https://cdn.shopify.com/s/files/1/0594/6939/8152/files/hf_20261221_160353_8e2913ab-51ec-4b1b-abef-12d1b8f4bbdb.caf01815699e9afe16ebef535798fc7e040757dc46592cbdaa34d5b6833b47d0.png?v=1797869068'],
     ['Rhino Rescue Large IFAK Pouch', 56.9, 'Organised for shaking hands. Fill it your way.', 'IFAK · Empty · MOLLE', AE + 'S80f6a7f1e1254e38b5bc95c737e02b9dx.jpg_640x640.jpg'],
     ['Tactical MOLLE First Aid Pouch', 12.9, 'Clips onto any pack. Holds the essentials.', 'MOLLE · Empty · EDC', AE + 'S0f3987604e95438cb9a65fa33dab78f52.jpg_640x640.jpg'],
     ['Compact EVA First Aid Case', 12.9, 'A hard shell for the glovebox or the kitchen drawer.', 'EVA hard case · Empty · Compact', AE + 'Sd68439d021e84dac8cf4a9bdb082c69e4.jpg_640x640.jpg'],
