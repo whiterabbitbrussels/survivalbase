@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { BOOK, CAT_BY_ID, NARROW_QUERY, PRODUCT_BY_ID, isPlace, type CartLine, type Product } from './data';
+import { BOOK, BUNDLE_BY_ID, CAT_BY_ID, NARROW_QUERY, PRODUCT_BY_ID, isPlace, type CartLine, type Product } from './data';
 import { LANGS, currentLang, t } from './i18n';
 import { hrefFor, parseLocation, type Route } from './routes';
 import { useWalker } from './useWalker';
@@ -7,6 +7,8 @@ import { LogoMark, Wordmark } from './components/Logo';
 import { HomePage } from './pages/HomePage';
 import { CategoryPage } from './pages/CategoryPage';
 import { ProductPage } from './pages/ProductPage';
+import { KitPage } from './pages/KitPage';
+import { SITE, metaFor } from './seo';
 
 const WALK_SPEED = 450; // scene px per second
 
@@ -42,6 +44,9 @@ export default function App() {
   useEffect(() => {
     // Old "#/zone/x" links: move them to the real address.
     if (window.location.hash.startsWith('#/')) window.history.replaceState(null, '', hrefFor(here()));
+    // Old "/product/water-6/" addresses: show the readable one.
+    const r = here();
+    if (r.view === 'product' && window.location.pathname !== hrefFor(r)) window.history.replaceState(null, '', hrefFor(r) + window.location.search);
     const onPop = () => { setPanel(null); setRoute(here()); };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
@@ -54,8 +59,11 @@ export default function App() {
   }, [cart]);
 
   useEffect(() => {
-    const name = route.view === 'cat' ? CAT_BY_ID[route.id].name : route.view === 'product' ? PRODUCT_BY_ID[route.id].name : null;
-    document.title = name ? name + ' · SurvivalBase' : 'SurvivalBase · ' + t('home.h1');
+    // Same title, description and canonical address as the static page for this route.
+    const meta = metaFor(route);
+    document.title = meta.title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description);
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', SITE + hrefFor(route));
   }, [route]);
 
   useEffect(() => () => { window.clearTimeout(toastTimer.current); window.clearTimeout(navTimer.current); }, []);
@@ -70,6 +78,7 @@ export default function App() {
 
   const openCat = useCallback((id: string) => navigate({ view: 'cat', id }), [navigate]);
   const openProduct = useCallback((id: string) => navigate({ view: 'product', id }), [navigate]);
+  const openKit = useCallback((id: string) => navigate({ view: 'kit', id }), [navigate]);
   const goHome = useCallback(() => navigate({ view: 'home' }), [navigate]);
 
   // Arriving at a category zone opens its shelf page; library and stash open a panel in the scene.
@@ -131,14 +140,18 @@ export default function App() {
           onZone={walkTo}
           onAdd={add}
           onOpenProduct={openProduct}
+          onOpenKit={openKit}
           onFlash={flash}
         />
       )}
       {route.view === 'cat' && (
-        <CategoryPage cat={CAT_BY_ID[route.id]} onHome={goHome} onAddBook={addBook} onOpenProduct={openProduct} onAdd={p => add(p)} />
+        <CategoryPage cat={CAT_BY_ID[route.id]} onHome={goHome} onAddBook={addBook} onOpenProduct={openProduct} onOpenKit={openKit} onAdd={p => add(p)} />
       )}
       {route.view === 'product' && (
-        <ProductPage key={route.id} product={PRODUCT_BY_ID[route.id]} onHome={goHome} onOpenCat={openCat} onOpenProduct={openProduct} onAdd={add} onAddBook={addBook} />
+        <ProductPage key={route.id} product={PRODUCT_BY_ID[route.id]} onHome={goHome} onOpenCat={openCat} onOpenProduct={openProduct} onOpenKit={openKit} onAdd={add} onAddBook={addBook} />
+      )}
+      {route.view === 'kit' && (
+        <KitPage kit={BUNDLE_BY_ID[route.id]} onHome={goHome} onOpenProduct={openProduct} onAdd={p => add(p)} />
       )}
 
       <footer style={{ borderTop: '2px solid var(--ink)', padding: '16px 24px', display: 'flex', flexDirection: 'column', gap: 12, fontFamily: 'var(--mono)', fontSize: 12 }}>

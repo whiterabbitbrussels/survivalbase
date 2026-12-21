@@ -4,17 +4,19 @@ import { ProductShot, RelatedCard } from '../components/ProductCard';
 import { KitSection } from '../components/KitSection';
 import { t } from '../i18n';
 import { Link } from '../components/Link';
+import { shipLine } from '../seo';
 
 interface Props {
   product: Product;
   onHome: () => void;
   onOpenCat: (id: string) => void;
   onOpenProduct: (pid: string) => void;
+  onOpenKit: (id: string) => void;
   onAdd: (p: Product, qty: number) => void;
   onAddBook: () => void;
 }
 
-export function ProductPage({ product: p, onHome, onOpenCat, onOpenProduct, onAdd, onAddBook }: Props) {
+export function ProductPage({ product: p, onHome, onOpenCat, onOpenProduct, onOpenKit, onAdd, onAddBook }: Props) {
   const [qty, setQty] = useState(1);
   const [shot, setShot] = useState(0);
   const cat = CAT_BY_ID[p.cat];
@@ -62,6 +64,8 @@ export function ProductPage({ product: p, onHome, onOpenCat, onOpenProduct, onAd
             <button onClick={() => onAdd(p, qty)} disabled={p.price === null} className="btn btn-orange btn-press-lg" style={{ flex: 1, minWidth: 200, padding: '14px 16px', fontSize: 15, boxShadow: '4px 4px 0 var(--ink)', opacity: p.price === null ? 0.5 : 1, cursor: p.price === null ? 'not-allowed' : 'pointer' }}>{p.price === null ? t('product.priceSoon') : t('product.add')}</button>
           </div>
 
+          <p style={{ margin: 0, fontFamily: 'var(--mono)', fontSize: 13, lineHeight: 1.5 }}>{shipLine()}</p>
+
           <div style={{ border: '2px dashed var(--ink)', padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: 8 }}>
             <div style={{ fontFamily: 'var(--mono)', fontSize: 12, letterSpacing: '.06em' }}>{t('product.fieldNote', { n: pad(cat.ch) })}</div>
             <div style={{ fontSize: 15, lineHeight: 1.45 }}>{t('product.fieldNoteText')}</div>
@@ -70,7 +74,7 @@ export function ProductPage({ product: p, onHome, onOpenCat, onOpenProduct, onAd
         </div>
       </div>
 
-      <KitSection title={t('product.useWith')} kits={bundlesFor(p.id)} currentId={p.id} onAdd={onAdd} onOpenProduct={onOpenProduct} />
+      <KitSection title={t('product.useWith')} kits={bundlesFor(p.id)} currentId={p.id} onAdd={onAdd} onOpenProduct={onOpenProduct} onOpenKit={onOpenKit} />
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
         <div style={{ fontFamily: 'var(--display)', fontWeight: 800, fontSize: 30, borderBottom: '2px solid var(--ink)', paddingBottom: 8 }}>{t('product.sameShelf')}</div>
