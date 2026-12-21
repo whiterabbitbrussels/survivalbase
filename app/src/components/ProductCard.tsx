@@ -1,5 +1,6 @@
 import { money, sized, type Product } from '../data';
 import { t } from '../i18n';
+import { Link } from './Link';
 
 
 /** AI photo full-bleed, supplier photo on a white ground, or the striped placeholder when there is none. */
@@ -15,11 +16,11 @@ export function ProductShot({ product, label, style, src = product.image }: { pr
 export function ProductCard({ product, onOpen, onAdd }: { product: Product; onOpen: () => void; onAdd: () => void }) {
   return (
     <div className="card">
-      <div onClick={onOpen} style={{ cursor: 'pointer' }}>
+      <Link to={{ view: 'product', id: product.id }} onGo={onOpen} style={{ display: 'block' }}>
         <ProductShot product={product} label="product shot" style={{ aspectRatio: '4/3', borderBottom: '2px solid var(--ink)', fontSize: 11 }} />
-      </div>
+      </Link>
       <div style={{ padding: 14, display: 'flex', flexDirection: 'column', gap: 6, flex: 1 }}>
-        <div onClick={onOpen} style={{ fontWeight: 700, fontSize: 16, lineHeight: 1.25, cursor: 'pointer' }}>{product.name}</div>
+        <Link to={{ view: 'product', id: product.id }} onGo={onOpen} style={{ fontWeight: 700, fontSize: 16, lineHeight: 1.25, textDecoration: 'none' }}>{product.name}</Link>
         <div style={{ fontSize: 14, lineHeight: 1.4, color: 'var(--muted)', flex: 1 }}>{product.tagline}</div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 8 }}>
           <div style={{ fontFamily: 'var(--mono)', fontSize: 16, fontWeight: 600 }}>{money(product.price)}</div>
@@ -33,12 +34,12 @@ export function ProductCard({ product, onOpen, onAdd }: { product: Product; onOp
 /** Compact card for the "Same shelf" row: whole card opens the product. */
 export function RelatedCard({ product, onOpen }: { product: Product; onOpen: () => void }) {
   return (
-    <div onClick={onOpen} className="card card-flat" style={{ cursor: 'pointer' }}>
+    <Link to={{ view: 'product', id: product.id }} onGo={onOpen} className="card card-flat" style={{ textDecoration: 'none' }}>
       <ProductShot product={product} label="product shot" style={{ aspectRatio: '4/3', borderBottom: '2px solid var(--ink)', fontSize: 11 }} />
       <div style={{ padding: 12, display: 'flex', justifyContent: 'space-between', gap: 10 }}>
         <div style={{ fontWeight: 700, fontSize: 15, lineHeight: 1.25 }}>{product.name}</div>
         <div style={{ fontFamily: 'var(--mono)', fontSize: 14, whiteSpace: 'nowrap' }}>{money(product.price)}</div>
       </div>
-    </div>
+    </Link>
   );
 }

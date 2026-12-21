@@ -3,16 +3,18 @@ import { ProductCard } from '../components/ProductCard';
 import { KitSection } from '../components/KitSection';
 import { t } from '../i18n';
 import { Link } from '../components/Link';
+import { zoneKeywords } from '../seo';
 
 interface Props {
   cat: Category;
   onHome: () => void;
   onAddBook: () => void;
   onOpenProduct: (pid: string) => void;
+  onOpenKit: (id: string) => void;
   onAdd: (p: Product) => void;
 }
 
-export function CategoryPage({ cat, onHome, onAddBook, onOpenProduct, onAdd }: Props) {
+export function CategoryPage({ cat, onHome, onAddBook, onOpenProduct, onOpenKit, onAdd }: Props) {
   return (
     <main style={{ flex: 1, maxWidth: 1240, width: '100%', boxSizing: 'border-box', margin: '0 auto', padding: '24px 24px 64px', display: 'flex', flexDirection: 'column', gap: 32 }}>
       <Link to={{ view: 'home' }} onGo={onHome} className="link-btn" style={{ alignSelf: 'flex-start' }}>{t('cat.back')}</Link>
@@ -22,6 +24,7 @@ export function CategoryPage({ cat, onHome, onAddBook, onOpenProduct, onAdd }: P
           <div style={{ fontFamily: 'var(--mono)', fontSize: 13, letterSpacing: '.06em' }}>{t('cat.kicker', { where: t(`where.${cat.where}`).toUpperCase(), n: pad(cat.ch) })}</div>
           <h1 style={{ margin: 0, fontFamily: 'var(--display)', fontWeight: 900, fontSize: 'clamp(64px,9vw,120px)', lineHeight: 0.85 }}>{cat.name}</h1>
           <p style={{ margin: 0, fontSize: 18, lineHeight: 1.45, maxWidth: 480, textWrap: 'pretty' }}>{cat.blurb}</p>
+          <p style={{ margin: 0, fontFamily: 'var(--mono)', fontSize: 13, lineHeight: 1.5, maxWidth: 480 }}>{zoneKeywords(cat.id)}</p>
         </div>
         {coverOf(cat)
           ? <img src={sized(coverOf(cat)!)} alt={cat.name} style={{ width: '100%', aspectRatio: '16/10', objectFit: 'cover', border: '2px solid var(--ink)', display: 'block', boxSizing: 'border-box' }} />
@@ -42,7 +45,7 @@ export function CategoryPage({ cat, onHome, onAddBook, onOpenProduct, onAdd }: P
         {cat.items.map(p => <ProductCard key={p.id} product={p} onOpen={() => onOpenProduct(p.id)} onAdd={() => onAdd(p)} />)}
       </div>
 
-      <KitSection title={t('cat.kits')} kits={bundlesForCat(cat.id)} onAdd={p => onAdd(p)} onOpenProduct={onOpenProduct} />
+      <KitSection title={t('cat.kits')} kits={bundlesForCat(cat.id)} onAdd={p => onAdd(p)} onOpenProduct={onOpenProduct} onOpenKit={onOpenKit} />
     </main>
   );
 }

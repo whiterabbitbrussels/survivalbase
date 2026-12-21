@@ -12,6 +12,10 @@ export interface Product {
   image?: string;
   /** AI visuals on Shopify CDN: in use · how it works · specs (project/ai-visual-shotlist.md). */
   gallery?: string[];
+  /** Address segment, from the English name: "/product/<slug>/". Never translated, so links stay stable. */
+  slug: string;
+  /** Maker, when the product carries a real brand name. */
+  brand?: string;
 }
 
 export interface Category {
@@ -196,9 +200,19 @@ const GALLERY: Record<string, string[]> = {
   'security-6': [SC + '1-in-use_2083b071-90e7-49d1-a027-2f9562c337bd.jpg?v=1793355211', SC + '2-how-it-works_e653ef70-7b2f-4fb4-a804-29994af90f1c.jpg?v=1793355210', SC + '3-specs_1795a3b0-6197-499b-9d4f-90384dfa1320.jpg?v=1793355210'],
 };
 
+/** "Emergency Mylar Thermal Blankets 130×210 cm" → "emergency-mylar-thermal-blankets-130x210-cm". */
+export const slugify = (s: string) => s.toLowerCase().replace(/×/g, 'x').replace(/&/g, ' and ').normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+const BRANDS = ['EcoFlow', 'ALLPOWERS', 'MHPOWOS', 'Miniwell', 'Lifetime', 'Naturehike', 'Garden ID', 'Motorola', 'Baofeng', 'SenseCAP', 'CHANGE MOORE', 'InnovaGoods', 'Alfa', 'Kerbl', 'Rhino Rescue', 'Petzl', 'AIRAJ', 'Galix', 'FNIRSI'];
+const brandOf = (name: string, spec: string) => BRANDS.find(b => name.startsWith(b + ' ') || spec.split(' · ').includes(b));
+
 export const CATS: Category[] = RAW.map((r, i) => ({
   id: r[0], name: r[1], where: r[2], x: r[3], lvl: r[4], blurb: r[5], ch: i + 1,
-    items: r[6].map((p, j) => ({ id: r[0] + '-' + j, cat: r[0], name: p[0], price: p[1], tagline: p[2], spec: p[3], image: GALLERY[r[0] + '-' + j]?.[0] ?? p[4], gallery: GALLERY[r[0] + '-' + j] })),
+  items: r[6].map((p, j) => ({
+    id: r[0] + '-' + j, cat: r[0], name: p[0], price: p[1], tagline: p[2], spec: p[3],
+    image: GALLERY[r[0] + '-' + j]?.[0] ?? p[4], gallery: GALLERY[r[0] + '-' + j],
+    slug: slugify(p[0]), brand: brandOf(p[0], p[3]),
+  })),
 }));
 
 /** Shopify CDN resizes on the fly; the masters are up to 2048 px and several MB. */
@@ -209,6 +223,7 @@ export const coverOf = (c: Category) => c.items.find(p => p.gallery)?.gallery?.[
 
 export const CAT_BY_ID: Record<string, Category> = Object.fromEntries(CATS.map(c => [c.id, c]));
 export const PRODUCT_BY_ID: Record<string, Product> = Object.fromEntries(CATS.flatMap(c => c.items.map(p => [p.id, p])));
+export const PRODUCT_BY_SLUG: Record<string, Product> = Object.fromEntries(CATS.flatMap(c => c.items.map(p => [p.slug, p])));
 
 export interface Bundle {
   id: string;
@@ -240,6 +255,9 @@ export const BUNDLES: Bundle[] = [
   { id: 'camp-tools', name: 'Camp Tools Kit', blurb: 'Cut, split, fix and see what you are doing.', items: ['tools-1', 'tools-3', 'tools-4', 'tools-2'] },
 ];
 
+export const BUNDLE_BY_ID: Record<string, Bundle> = Object.fromEntries(BUNDLES.map(b => [b.id, b]));
+/** Sum of the kit's item prices, to the cent. */
+export const bundleTotal = (b: Bundle) => Math.round(b.items.reduce((sum, id) => sum + (PRODUCT_BY_ID[id].price ?? 0), 0) * 100) / 100;
 export const bundlesFor = (id: string) => BUNDLES.filter(b => b.items.includes(id));
 export const bundlesForCat = (cat: string) => BUNDLES.filter(b => b.items.some(id => id.startsWith(cat + '-')));
 
