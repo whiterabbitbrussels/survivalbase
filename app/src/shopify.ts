@@ -3,7 +3,7 @@ import type { CartLine } from './data';
 /** Shopify store that handles checkout (primary domain of the SurvivalBase store). */
 export const SHOP_DOMAIN = 'shop.survivalbase.net';
 
-/** Site product id → Shopify variant id. BigBuy items join once their supplier price is confirmed. */
+/** Site product id → Shopify variant id. */
 export const VARIANTS: Record<string, number> = {
   book: 58336211468670,
   'energy-0': 58336272646526,
@@ -61,6 +61,17 @@ export const VARIANTS: Record<string, number> = {
   'security-1': 58336287424894,
   'security-2': 58336287555966,
   'security-3': 58336287687038,
+  'energy-1': 58840306712958,
+  'water-2': 58840306745726,
+  'food-3': 58840306811262,
+  'comms-2': 58840306844030,
+  'shelter-1': 58840306909566,
+  'fire-4': 58840306942334,
+  'storage-0': 58840307007870,
+  'storage-1': 58840307040638,
+  'medic-0': 58840307106174,
+  'tools-0': 58840307138942,
+  'security-0': 58840307171710,
 };
 
 export const isSellable = (id: string) => id in VARIANTS;
