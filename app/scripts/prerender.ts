@@ -227,7 +227,7 @@ ${extra.map(src => `<g:additional_image_link>${esc(img(src))}</g:additional_imag
 <g:availability>in_stock</g:availability>
 <g:price>${p.price!.toFixed(2)} EUR</g:price>
 <g:condition>new</g:condition>
-<g:identifier_exists>no</g:identifier_exists>
+${p.brand ? `<g:brand>${esc(p.brand)}</g:brand>\n` : ''}<g:identifier_exists>no</g:identifier_exists>
 <g:google_product_category>${esc(GOOGLE_CATEGORY[c.id] ?? 'Sporting Goods > Outdoor Recreation')}</g:google_product_category>
 <g:product_type>${esc('SurvivalBase > ' + c.name)}</g:product_type>
 ${SHIP_TO.map(cc => `<g:shipping><g:country>${cc}</g:country><g:price>${SHIPPING_EUR.toFixed(2)} EUR</g:price><g:min_handling_time>1</g:min_handling_time><g:max_handling_time>3</g:max_handling_time><g:min_transit_time>5</g:min_transit_time><g:max_transit_time>12</g:max_transit_time></g:shipping>`).join('\n')}
