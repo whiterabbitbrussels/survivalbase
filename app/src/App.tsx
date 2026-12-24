@@ -9,6 +9,7 @@ import { CategoryPage } from './pages/CategoryPage';
 import { ProductPage } from './pages/ProductPage';
 import { KitPage } from './pages/KitPage';
 import { SITE, metaFor } from './seo';
+import { analyticsOn, savedConsent, setConsent, startAnalytics, type Consent } from './analytics';
 
 const WALK_SPEED = 450; // scene px per second
 
@@ -38,6 +39,7 @@ export default function App() {
   const [night, setNight] = useState(() => new URLSearchParams(window.location.search).get('mode') === 'blackout');
   const [panel, setPanel] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const [askConsent, setAskConsent] = useState(() => analyticsOn && savedConsent() === null);
   const toastTimer = useRef<number>();
   const navTimer = useRef<number>();
 
@@ -65,6 +67,9 @@ export default function App() {
     document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description);
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', SITE + hrefFor(route));
   }, [route]);
+
+  useEffect(startAnalytics, []);
+  const answer = (c: Consent) => { setConsent(c); setAskConsent(false); };
 
   useEffect(() => () => { window.clearTimeout(toastTimer.current); window.clearTimeout(navTimer.current); }, []);
 
@@ -161,6 +166,7 @@ export default function App() {
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
           <nav style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
             {LEGAL.map(([key, slug]) => <a key={slug} href={POLICIES + slug} style={{ color: 'inherit' }}>{t(key)}</a>)}
+            {analyticsOn && <button onClick={() => setAskConsent(true)} className="link-btn" style={{ fontSize: 12, textDecoration: 'underline' }}>{t('footer.cookies')}</button>}
           </nav>
           <nav aria-label={t('footer.language')} style={{ display: 'flex', gap: 10 }}>
             {LANGS.map(l => (
@@ -170,6 +176,16 @@ export default function App() {
           </nav>
         </div>
       </footer>
+
+      {askConsent && (
+        <div role="dialog" aria-label={t('footer.cookies')} style={{ position: 'fixed', left: 16, right: 16, bottom: 16, zIndex: 70, display: 'flex', justifyContent: 'center' }}>
+          <div style={{ maxWidth: 720, background: 'var(--paper)', color: 'var(--ink)', border: '2px solid var(--ink)', boxShadow: '4px 4px 0 var(--ink)', padding: '14px 16px', display: 'flex', gap: 14, flexWrap: 'wrap', alignItems: 'center', fontFamily: 'var(--mono)', fontSize: 13, lineHeight: 1.45 }}>
+            <span style={{ flex: '1 1 260px' }}>{t('consent.text')} <a href={POLICIES + 'privacy-policy'} style={{ color: 'inherit' }}>{t('footer.privacy')}</a></span>
+            <button onClick={() => answer('denied')} className="btn" style={{ padding: '10px 14px', background: 'none', color: 'inherit' }}>{t('consent.decline')}</button>
+            <button onClick={() => answer('granted')} className="btn btn-orange" style={{ padding: '10px 14px' }}>{t('consent.accept')}</button>
+          </div>
+        </div>
+      )}
 
       {toast && (
         <div style={{ position: 'fixed', left: '50%', bottom: 24, transform: 'translateX(-50%)', zIndex: 60 }} role="status">

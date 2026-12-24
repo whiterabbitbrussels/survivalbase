@@ -100,6 +100,11 @@ function productList(items: Product[], lang: Lang) {
   return '<ul>' + items.map(p => `<li><a href="${hrefFor({ view: 'product', id: p.id }, lang)}">${esc(p.name)}</a> · ${esc(money(p.price))} · ${esc(p.tagline)}</li>`).join('') + '</ul>';
 }
 
+/** Links only: on a product page the neighbours' prices and taglines would outweigh the product's own text. */
+function nameList(items: { name: string; href: string }[]) {
+  return '<ul>' + items.map(x => `<li><a href="${x.href}">${esc(x.name)}</a></li>`).join('') + '</ul>';
+}
+
 function zoneNav(lang: Lang) {
   return '<nav><ul>' + CATS.map(c => `<li><a href="${hrefFor({ view: 'cat', id: c.id }, lang)}">${esc(c.name)}</a></li>`).join('') + '</ul></nav>';
 }
@@ -127,7 +132,7 @@ function pages(lang: Lang): Page[] {
       ...metaFor({ view: 'kit', id: b.id }),
       image: items.find(p => p.image)?.image ?? SHARE,
       body: `<p>${esc(t('kit.items', { n: items.length }))}</p><h1>${esc(b.name)}</h1><p>${esc(b.blurb)}</p><p>${esc(money(bundleTotal(b)))}</p><p>${esc(shipLine())}</p>`
-        + productList(items, lang) + `<h2>${esc(kitsTitle())}</h2>` + kitList(BUNDLES.filter(x => x.id !== b.id), lang) + zoneNav(lang),
+        + productList(items, lang) + `<h2>${esc(kitsTitle())}</h2>` + nameList(BUNDLES.filter(x => x.id !== b.id).map(x => ({ name: x.name, href: hrefFor({ view: 'kit', id: x.id }, lang) }))) + zoneNav(lang),
       jsonld: [
         { '@type': 'CollectionPage', name: b.name, description: b.blurb, url, inLanguage: lang, isPartOf: { '@id': SITE + '/#site' },
           mainEntity: { '@type': 'ItemList', numberOfItems: items.length, itemListElement: items.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs({ view: 'product', id: p.id }, lang), name: p.name })) } },
@@ -161,8 +166,8 @@ function pages(lang: Lang): Page[] {
           + `<p>${esc(money(p.price))}</p><ul>${specs.map(s => `<li>${esc(s)}</li>`).join('')}</ul>`
           + (p.image ? `<img src="${esc(img(p.image))}" alt="${esc(p.name)}" width="600" height="600">` : '')
           + `<p>${esc(shipLine())}</p>`
-          + (bundlesFor(p.id).length ? `<h2>${esc(t('product.useWith'))}</h2>` + kitList(bundlesFor(p.id), lang) : '')
-          + `<h2>${esc(t('product.sameShelf'))}</h2>` + productList(c.items.filter(x => x.id !== p.id), lang),
+          + (bundlesFor(p.id).length ? `<h2>${esc(t('product.useWith'))}</h2>` + nameList(bundlesFor(p.id).map(b => ({ name: b.name, href: hrefFor({ view: 'kit', id: b.id }, lang) }))) : '')
+          + `<h2>${esc(t('product.sameShelf'))}</h2>` + nameList(c.items.filter(x => x.id !== p.id).map(x => ({ name: x.name, href: hrefFor({ view: 'product', id: x.id }, lang) }))),
         jsonld: [
           { '@type': 'Product', '@id': purl + '#product', name: p.name, description: p.tagline + ' ' + specs.join(', '), sku: p.id, category: c.name, url: purl, inLanguage: lang,
             ...(p.brand ? { brand: { '@type': 'Brand', name: p.brand } } : {}),

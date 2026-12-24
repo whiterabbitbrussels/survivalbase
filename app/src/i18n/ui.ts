@@ -1,5 +1,9 @@
 /** Interface strings. Catalogue text (zones, products, kits) lives in content.<lang>.json. */
 const en = {
+  'consent.text': 'We count visits and orders with Google Analytics, cookies included, only if you agree.',
+  'consent.accept': 'ACCEPT',
+  'consent.decline': 'NO THANKS',
+  'footer.cookies': 'Cookies',
   'nav.base': 'BASE',
   'nav.guide': 'THE GUIDE · €49',
   'nav.blackout': '◑ BLACKOUT',
@@ -79,6 +83,10 @@ export type UiKey = keyof typeof en;
 type Dict = Record<UiKey, string>;
 
 const fr: Dict = {
+  'consent.text': 'Nous comptons les visites et les commandes avec Google Analytics, cookies compris, seulement si vous êtes d\'accord.',
+  'consent.accept': 'ACCEPTER',
+  'consent.decline': 'NON MERCI',
+  'footer.cookies': 'Cookies',
   'nav.base': 'BASE',
   'nav.guide': 'LE GUIDE · 49 €',
   'nav.blackout': '◑ BLACK-OUT',
@@ -155,6 +163,10 @@ const fr: Dict = {
 };
 
 const nl: Dict = {
+  'consent.text': 'We tellen bezoeken en bestellingen met Google Analytics, cookies inbegrepen, alleen als u akkoord gaat.',
+  'consent.accept': 'AKKOORD',
+  'consent.decline': 'NEE BEDANKT',
+  'footer.cookies': 'Cookies',
   'nav.base': 'BASIS',
   'nav.guide': 'DE GIDS · € 49',
   'nav.blackout': '◑ BLACK-OUT',
@@ -231,6 +243,10 @@ const nl: Dict = {
 };
 
 const it: Dict = {
+  'consent.text': 'Contiamo visite e ordini con Google Analytics, cookie compresi, solo se sei d\'accordo.',
+  'consent.accept': 'ACCETTA',
+  'consent.decline': 'NO GRAZIE',
+  'footer.cookies': 'Cookie',
   'nav.base': 'BASE',
   'nav.guide': 'LA GUIDA · 49 €',
   'nav.blackout': '◑ BLACKOUT',
@@ -307,6 +323,10 @@ const it: Dict = {
 };
 
 const es: Dict = {
+  'consent.text': 'Contamos visitas y pedidos con Google Analytics, cookies incluidas, solo si estás de acuerdo.',
+  'consent.accept': 'ACEPTAR',
+  'consent.decline': 'NO, GRACIAS',
+  'footer.cookies': 'Cookies',
   'nav.base': 'BASE',
   'nav.guide': 'LA GUÍA · 49 €',
   'nav.blackout': '◑ APAGÓN',
@@ -383,6 +403,10 @@ const es: Dict = {
 };
 
 const de: Dict = {
+  'consent.text': 'Wir zählen Besuche und Bestellungen mit Google Analytics, inklusive Cookies, nur wenn Sie zustimmen.',
+  'consent.accept': 'AKZEPTIEREN',
+  'consent.decline': 'NEIN DANKE',
+  'footer.cookies': 'Cookies',
   'nav.base': 'BASIS',
   'nav.guide': 'DER RATGEBER · 49 €',
   'nav.blackout': '◑ BLACKOUT',
